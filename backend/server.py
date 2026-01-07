@@ -172,119 +172,121 @@ def get_naukri_status(last_updated_str: Optional[str]) -> str:
     else:
         return "red"
 
-def generate_resume_pdf(profile_data: dict) -> bytes:
-    buffer = io.BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=A4, rightMargin=20*mm, leftMargin=20*mm, topMargin=15*mm, bottomMargin=15*mm)
+def add_heading(doc, text, level=1, color=None):
+    heading = doc.add_heading(level=level)
+    run = heading.add_run(text)
+    run.bold = True
+    run.font.size = Pt(14 if level == 2 else 16)
+    run.font.name = 'Arial'
+    if color:
+        run.font.color.rgb = RGBColor(*color)
+    heading.paragraph_format.space_before = Pt(12)
+    heading.paragraph_format.space_after = Pt(6)
+    return heading
+
+def add_paragraph_with_format(doc, text, bold=False, font_size=11, space_after=6, color=None):
+    para = doc.add_paragraph()
+    run = para.add_run(text)
+    run.font.name = 'Arial'
+    run.font.size = Pt(font_size)
+    run.bold = bold
+    if color:
+        run.font.color.rgb = RGBColor(*color)
+    para.paragraph_format.space_after = Pt(space_after)
+    para.paragraph_format.line_spacing = 1.15
+    return para
+
+def generate_resume_docx(profile_data: dict) -> bytes:
+    doc = Document()
     
-    story = []
-    styles = getSampleStyleSheet()
+    sections = doc.sections
+    for section in sections:
+        section.top_margin = Inches(0.75)
+        section.bottom_margin = Inches(0.75)
+        section.left_margin = Inches(0.75)
+        section.right_margin = Inches(0.75)
     
-    title_style = ParagraphStyle(
-        'CustomTitle',
-        parent=styles['Heading1'],
-        fontSize=24,
-        textColor=colors.HexColor('#0056D2'),
-        spaceAfter=6,
-        alignment=TA_CENTER,
-        fontName='Helvetica-Bold'
-    )
+    header_table = doc.add_table(rows=2, cols=2)
+    header_table.autofit = False
+    header_table.allow_autofit = False
     
-    section_style = ParagraphStyle(
-        'SectionTitle',
-        parent=styles['Heading2'],
-        fontSize=14,
-        textColor=colors.HexColor('#0056D2'),
-        spaceBefore=12,
-        spaceAfter=6,
-        fontName='Helvetica-Bold',
-        borderWidth=1,
-        borderColor=colors.HexColor('#E2E8F0'),
-        borderPadding=3
-    )
+    name_cell = header_table.rows[0].cells[0]
+    name_para = name_cell.paragraphs[0]
+    name_run = name_para.add_run(profile_data['full_name'].upper())
+    name_run.bold = True
+    name_run.font.size = Pt(28)
+    name_run.font.name = 'Arial'
+    name_run.font.color.rgb = RGBColor(15, 23, 42)
     
-    normal_style = ParagraphStyle(
-        'CustomNormal',
-        parent=styles['Normal'],
-        fontSize=10,
-        leading=14,
-        textColor=colors.HexColor('#0F172A')
-    )
+    title_cell = header_table.rows[1].cells[0]
+    title_para = title_cell.paragraphs[0]
+    title_run = title_para.add_run(f"{profile_data['primary_skill']} Professional")
+    title_run.font.size = Pt(14)
+    title_run.font.name = 'Arial'
+    title_run.font.color.rgb = RGBColor(100, 116, 139)
     
-    contact_style = ParagraphStyle(
-        'Contact',
-        parent=styles['Normal'],
-        fontSize=9,
-        alignment=TA_CENTER,
-        textColor=colors.HexColor('#64748B')
-    )
+    contact_cell = header_table.rows[0].cells[1]
+    contact_para = contact_cell.paragraphs[0]
+    contact_para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    contact_text = f"{profile_data['phone_number']}\n{profile_data['email']}\n{profile_data['preferred_location']}"
+    if profile_data.get('naukri_profile_url'):
+        contact_text += f"\nLinkedIn/Portfolio: Available"
+    contact_run = contact_para.add_run(contact_text)
+    contact_run.font.size = Pt(10)
+    contact_run.font.name = 'Arial'
     
-    story.append(Paragraph(profile_data['full_name'].upper(), title_style))
-    story.append(Spacer(1, 3*mm))
+    doc.add_paragraph()
     
-    contact_info = f"{profile_data['email']} | {profile_data['phone_number']} | {profile_data['preferred_location']}"
-    story.append(Paragraph(contact_info, contact_style))
-    story.append(Spacer(1, 8*mm))
+    add_heading(doc, "PROFESSIONAL SUMMARY", level=2, color=(0, 86, 210))
+    summary_text = f"Results-driven {profile_data['primary_skill']} professional with {profile_data['total_experience']} years of total experience and {profile_data['relevant_experience']} years of relevant expertise. Proven track record in delivering high-quality solutions, strong technical skills, and ability to adapt to new technologies quickly. Currently seeking opportunities with expected CTC of {profile_data['expected_ctc']} and available to join within {profile_data['notice_period']}."
+    add_paragraph_with_format(doc, summary_text, font_size=11, space_after=12)
     
-    story.append(Paragraph("PROFESSIONAL SUMMARY", section_style))
-    story.append(Spacer(1, 3*mm))
-    summary = f"Results-driven {profile_data['primary_skill']} professional with {profile_data['total_experience']} years of total experience and {profile_data['relevant_experience']} years of relevant expertise. Proven track record in delivering high-quality solutions, strong technical skills, and ability to adapt to new technologies quickly. Currently seeking opportunities with expected CTC of {profile_data['expected_ctc']} and available to join within {profile_data['notice_period']}."
-    story.append(Paragraph(summary, normal_style))
-    story.append(Spacer(1, 6*mm))
+    add_heading(doc, "CORE SKILLS", level=2, color=(0, 86, 210))
+    skills_para = doc.add_paragraph()
+    skills_text = f"Primary: {profile_data['primary_skill']} | Secondary: {', '.join(profile_data['secondary_skills'][:8])}"
+    run = skills_para.add_run(skills_text)
+    run.font.name = 'Arial'
+    run.font.size = Pt(11)
+    skills_para.paragraph_format.space_after = Pt(12)
     
-    story.append(Paragraph("CORE COMPETENCIES", section_style))
-    story.append(Spacer(1, 3*mm))
-    skills_data = [[profile_data['primary_skill'] + " (Primary)"]] + [[skill] for skill in profile_data['secondary_skills'][:8]]
-    skills_table = Table(skills_data, colWidths=[170*mm])
-    skills_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#F1F5F9')),
-        ('TEXTCOLOR', (0, 0), (-1, -1), colors.HexColor('#0F172A')),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTSIZE', (0, 0), (-1, -1), 9),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
-        ('TOPPADDING', (0, 0), (-1, -1), 6),
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#E2E8F0'))
-    ]))
-    story.append(skills_table)
-    story.append(Spacer(1, 6*mm))
-    
-    story.append(Paragraph("PROFESSIONAL EXPERIENCE & PROJECTS", section_style))
-    story.append(Spacer(1, 3*mm))
+    add_heading(doc, "PROFESSIONAL EXPERIENCE", level=2, color=(0, 86, 210))
     
     primary_project = PROJECT_TEMPLATES.get(profile_data['primary_skill'], PROJECT_TEMPLATES["Java"])
-    story.append(Paragraph(f"<b>Project 1: {profile_data['primary_skill']} Development</b>", normal_style))
-    story.append(Spacer(1, 2*mm))
-    story.append(Paragraph(primary_project, normal_style))
-    story.append(Spacer(1, 4*mm))
+    add_paragraph_with_format(doc, f"Project 1: {profile_data['primary_skill']} Development", bold=True, font_size=12, space_after=4)
+    add_paragraph_with_format(doc, primary_project, font_size=11, space_after=12)
     
     for i, skill in enumerate(profile_data['secondary_skills'][:2], 2):
         if skill in PROJECT_TEMPLATES:
-            story.append(Paragraph(f"<b>Project {i}: {skill} Implementation</b>", normal_style))
-            story.append(Spacer(1, 2*mm))
-            story.append(Paragraph(PROJECT_TEMPLATES[skill], normal_style))
-            story.append(Spacer(1, 4*mm))
+            add_paragraph_with_format(doc, f"Project {i}: {skill} Implementation", bold=True, font_size=12, space_after=4)
+            add_paragraph_with_format(doc, PROJECT_TEMPLATES[skill], font_size=11, space_after=12)
     
-    story.append(Spacer(1, 6*mm))
-    story.append(Paragraph("EDUCATION & CERTIFICATIONS", section_style))
-    story.append(Spacer(1, 3*mm))
-    story.append(Paragraph("Bachelor of Technology in Computer Science / Relevant Field", normal_style))
-    story.append(Paragraph("Relevant certifications in " + ", ".join(profile_data['secondary_skills'][:3]), normal_style))
-    story.append(Spacer(1, 10*mm))
+    add_heading(doc, "KEY ACHIEVEMENTS", level=2, color=(0, 86, 210))
+    achievements = [
+        "Successfully delivered multiple high-impact projects on time and within budget",
+        f"Expertise in {profile_data['primary_skill']} with hands-on experience in modern development practices",
+        "Strong problem-solving skills and ability to work in fast-paced environments",
+        "Excellent communication and team collaboration abilities"
+    ]
+    for achievement in achievements:
+        para = doc.add_paragraph(achievement, style='List Bullet')
+        para.paragraph_format.left_indent = Inches(0.25)
+        para.paragraph_format.space_after = Pt(4)
     
-    footer_style = ParagraphStyle(
-        'Footer',
-        parent=styles['Normal'],
-        fontSize=7,
-        textColor=colors.HexColor('#64748B'),
-        alignment=TA_CENTER,
-        borderWidth=1,
-        borderColor=colors.HexColor('#E2E8F0'),
-        borderPadding=4,
-        backColor=colors.HexColor('#F8FAFC')
-    )
-    story.append(Paragraph("Profile managed and resume generated through TechNext internal automation system.", footer_style))
-    story.append(Paragraph("TechNext Candidate Automation Portal | www.technnext.com", footer_style))
+    doc.add_paragraph()
+    add_heading(doc, "EDUCATION & CERTIFICATIONS", level=2, color=(0, 86, 210))
+    add_paragraph_with_format(doc, "Bachelor of Technology in Computer Science / Relevant Field", font_size=11, space_after=4)
+    add_paragraph_with_format(doc, f"Relevant certifications in {', '.join(profile_data['secondary_skills'][:3])}", font_size=11, space_after=12)
     
-    doc.build(story)
+    doc.add_paragraph()
+    footer_para = doc.add_paragraph()
+    footer_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    footer_run = footer_para.add_run("Profile managed and resume generated through TechNext internal automation system.\nTechNext Candidate Automation Portal | www.technnext.com")
+    footer_run.font.size = Pt(8)
+    footer_run.font.color.rgb = RGBColor(100, 116, 139)
+    footer_run.font.name = 'Arial'
+    
+    buffer = io.BytesIO()
+    doc.save(buffer)
     buffer.seek(0)
     return buffer.getvalue()
 
