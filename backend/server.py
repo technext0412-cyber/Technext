@@ -334,7 +334,8 @@ async def signup(user: UserSignup):
         "naukri_profile_url": "",
         "naukri_last_updated": None,
         "has_resume": False,
-        "resume_id": None
+        "resume_id": None,
+        "candidate_status": "Active"
     }
     await db.profiles.insert_one(profile_doc)
     
