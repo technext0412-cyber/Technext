@@ -43,7 +43,13 @@ export const Signup = () => {
         
         <div className="bg-white border border-border rounded-lg shadow-sm p-8">
           <div className="text-center mb-6">
-            <div className="text-3xl font-heading font-bold text-primary mb-2">TechNext</div>
+            <div className="flex justify-center mb-4">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_consultant-hub-28/artifacts/ecemsrem_HD_Logo_Or.jpg" 
+                alt="TechNext Logo" 
+                className="h-16 w-auto"
+              />
+            </div>
             <h2 className="text-2xl font-heading font-semibold tracking-tight">Create Account</h2>
             <p className="text-sm text-muted-foreground mt-2">Start managing your career today</p>
           </div>
