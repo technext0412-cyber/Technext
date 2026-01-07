@@ -180,7 +180,7 @@ export const AdminDashboard = () => {
                 <tbody>
                   {candidates.length === 0 ? (
                     <tr>
-                      <td colSpan="7" className="text-center py-8 text-muted-foreground">
+                      <td colSpan="8" className="text-center py-8 text-muted-foreground">
                         No candidates found
                       </td>
                     </tr>
@@ -196,6 +196,21 @@ export const AdminDashboard = () => {
                         <td className="py-3 px-4 text-sm" data-testid={`candidate-updated-${candidate.user_id}`}>{formatDate(candidate.naukri_last_updated)}</td>
                         <td className="py-3 px-4" data-testid={`candidate-status-${candidate.user_id}`}>
                           {getStatusBadge(candidate.status)}
+                        </td>
+                        <td className="py-3 px-4">
+                          <Select
+                            defaultValue={candidate.candidate_status}
+                            onValueChange={(value) => handleStatusChange(candidate.user_id, value)}
+                          >
+                            <SelectTrigger className="w-[180px]" data-testid={`candidate-status-select-${candidate.user_id}`}>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Active">Active</SelectItem>
+                              <SelectItem value="Dropped">Dropped</SelectItem>
+                              <SelectItem value="Offer Letter Received">Offer Letter Received</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </td>
                         <td className="py-3 px-4">
                           {candidate.has_resume ? (
