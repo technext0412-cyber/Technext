@@ -203,11 +203,11 @@ class TechNextAPITester:
         
         try:
             response = requests.get(url, headers=headers, timeout=30)
-            success = response.status_code == 200 and response.headers.get('content-type') == 'application/pdf'
+            success = response.status_code == 200 and response.headers.get('content-type') == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
             
             if success:
-                pdf_size = len(response.content)
-                self.log_test("Resume Download", True, f"PDF downloaded, size: {pdf_size} bytes")
+                docx_size = len(response.content)
+                self.log_test("Resume Download", True, f"DOCX downloaded, size: {docx_size} bytes")
                 return True
             else:
                 self.log_test("Resume Download", False, f"Status: {response.status_code}, Content-Type: {response.headers.get('content-type')}")
