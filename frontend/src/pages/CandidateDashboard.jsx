@@ -101,7 +101,7 @@ export const CandidateDashboard = () => {
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `${profile.full_name.replace(' ', '_')}_Resume.pdf`);
+      link.setAttribute('download', `${profile.full_name.replace(' ', '_')}_Resume.docx`);
       document.body.appendChild(link);
       link.click();
       link.remove();
