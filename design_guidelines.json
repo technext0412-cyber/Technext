@@ -1,0 +1,221 @@
+{
+  "brand_identity": {
+    "name": "TechNext Candidate Automation Portal",
+    "essence": "The Glass Enterprise",
+    "core_values": ["Precision", "Trust", "Efficiency", "Growth"],
+    "emotional_tone": "Professional, Crisp, Reliable, Tech-Forward",
+    "theme_mode": "light",
+    "design_principles": [
+      "Fusion: Corporate Trust + Swiss Precision",
+      "Content is King: Data density with breathing room",
+      "Negative Space: Use white space to separate complex data",
+      "Contrast: High contrast for readability (WCAG AA+)"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 900
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold tracking-tight",
+      "h4": "text-xl font-medium",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "body_sm": "text-sm leading-normal",
+      "caption": "text-xs text-muted-foreground uppercase tracking-wider"
+    },
+    "usage_rules": [
+      "Use Manrope for all Headings (H1-H4).",
+      "Use Inter for all body text, inputs, and data tables.",
+      "Use JetBrains Mono for any code snippets or ID numbers.",
+      "Headings must have tight tracking (-0.02em).",
+      "Captions must be uppercase with wide tracking (0.05em)."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0056D2",
+        "foreground": "#FFFFFF",
+        "hover": "#0044A6",
+        "active": "#003380"
+      },
+      "secondary": {
+        "DEFAULT": "#F1F5F9",
+        "foreground": "#0F172A"
+      },
+      "background": {
+        "DEFAULT": "#F8FAFC",
+        "paper": "#FFFFFF"
+      },
+      "foreground": {
+        "DEFAULT": "#0F172A",
+        "muted": "#64748B"
+      },
+      "border": "#E2E8F0",
+      "status": {
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "danger": "#EF4444",
+        "info": "#3B82F6"
+      }
+    },
+    "gradients": {
+      "hero": "linear-gradient(135deg, #0056D2 0%, #003380 100%)",
+      "glass": "linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%)",
+      "subtle_glow": "radial-gradient(circle at 50% 50%, rgba(0,86,210,0.05) 0%, transparent 70%)"
+    },
+    "usage_rules": [
+      "Primary Blue (#0056D2) is for CTAs and active states ONLY.",
+      "Backgrounds are tinted cool grey (#F8FAFC), never pure white, except for Cards.",
+      "Text is Slate 900 (#0F172A), never pure black.",
+      "Borders are Slate 200 (#E2E8F0)."
+    ]
+  },
+  "layout": {
+    "grid_system": {
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8",
+      "dashboard": "grid grid-cols-1 md:grid-cols-4 gap-6",
+      "form": "grid grid-cols-1 md:grid-cols-2 gap-6"
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-12 md:gap-24",
+      "component_gap": "gap-4"
+    },
+    "containers": {
+      "max_width": "max-w-7xl mx-auto",
+      "card": "bg-white border border-border rounded-lg shadow-sm p-6"
+    },
+    "z_index": {
+      "toast": 50,
+      "modal": 40,
+      "dropdown": 30,
+      "sticky_nav": 20,
+      "base": 1
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 rounded-md font-medium transition-all shadow-sm hover:shadow-md active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-6 rounded-md font-medium transition-all",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-6 rounded-md font-medium transition-all",
+      "ghost": "hover:bg-accent hover:text-accent-foreground h-10 px-4 rounded-md font-medium transition-all",
+      "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive/90 h-10 px-6 rounded-md font-medium transition-all"
+    },
+    "inputs": {
+      "base": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "label": "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 mb-2 block"
+    },
+    "cards": {
+      "base": "rounded-lg border bg-card text-card-foreground shadow-sm",
+      "header": "flex flex-col space-y-1.5 p-6",
+      "content": "p-6 pt-0",
+      "footer": "flex items-center p-6 pt-0"
+    },
+    "badges": {
+      "base": "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+      "success": "border-transparent bg-green-100 text-green-800 hover:bg-green-200",
+      "warning": "border-transparent bg-yellow-100 text-yellow-800 hover:bg-yellow-200",
+      "danger": "border-transparent bg-red-100 text-red-800 hover:bg-red-200",
+      "neutral": "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80"
+    },
+    "tables": {
+      "wrapper": "relative w-full overflow-auto rounded-md border",
+      "table": "w-full caption-bottom text-sm",
+      "header_row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "header_cell": "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      "body_row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "body_cell": "p-4 align-middle [&:has([role=checkbox])]:pr-0"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "md": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+      "lg": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+      "glow": "0 0 15px rgba(0, 86, 210, 0.3)"
+    },
+    "borders": {
+      "default": "1px solid #E2E8F0",
+      "active": "1px solid #0056D2"
+    },
+    "radius": {
+      "sm": "0.25rem",
+      "md": "0.5rem",
+      "lg": "0.75rem",
+      "full": "9999px"
+    },
+    "glassmorphism": {
+      "header": "backdrop-blur-md bg-white/80 border-b border-white/20 sticky top-0 z-20"
+    }
+  },
+  "motion": {
+    "transitions": {
+      "default": "all 0.2s ease-in-out",
+      "hover": "transform 0.2s ease-out",
+      "page": "opacity 0.3s ease-in"
+    },
+    "animations": {
+      "fade_in": "animate-in fade-in duration-500",
+      "slide_up": "animate-in slide-in-from-bottom-4 duration-500",
+      "pulse_slow": "animate-pulse duration-3000"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1764437358274-0cf9ceda78cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3klMjBuZXR3b3JrJTIwYmx1ZSUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3Njc4MDM0MDB8MA&ixlib=rb-4.1.0&q=85",
+      "team_photo": "https://images.pexels.com/photos/3810792/pexels-photo-3810792.jpeg",
+      "logo_placeholder": "https://placehold.co/200x50/0056D2/FFFFFF?text=TechNext"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5px; size: 20px"
+    }
+  },
+  "specific_features": {
+    "naukri_monitor": {
+      "green_badge": "bg-green-100 text-green-800 border-green-200",
+      "yellow_badge": "bg-yellow-100 text-yellow-800 border-yellow-200",
+      "red_badge": "bg-red-100 text-red-800 border-red-200",
+      "update_button": "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 animate-pulse"
+    },
+    "resume_preview": {
+      "container": "w-[210mm] min-h-[297mm] bg-white shadow-2xl mx-auto p-[20mm] text-sm text-slate-800",
+      "header": "border-b-2 border-primary pb-4 mb-6",
+      "section_title": "text-primary font-bold uppercase tracking-wider border-b border-slate-200 pb-1 mb-3 mt-6",
+      "skill_tag": "inline-block bg-slate-100 px-2 py-1 rounded text-xs mr-2 mb-2"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALLATION: Ensure 'lucide-react', 'clsx', 'tailwind-merge', 'class-variance-authority' are installed.",
+    "2. THEME SETUP: Update 'tailwind.config.js' with the colors defined in this JSON. Do not rely on default shadcn colors.",
+    "3. LAYOUT: Use the 'Glass Enterprise' header for the dashboard. It must be sticky and blurry.",
+    "4. FORMS: Use 'react-hook-form' + 'zod' for all forms. Style them using the Input and Label classes defined here.",
+    "5. RESUME: The resume preview must be a pure HTML/CSS representation that looks exactly like a paper document (A4 ratio).",
+    "6. DATA-TESTID: Every interactive element (buttons, inputs, links) MUST have a 'data-testid' attribute (e.g., 'login-submit-btn').",
+    "7. NO MOCKUPS: Build actual functional components. Use the provided image URLs.",
+    "8. AUTH: Implement the hardcoded admin credentials logic in the backend/frontend flow.",
+    "9. PDF: For the PDF generation, ensure the backend receives the HTML content or data to generate a matching PDF."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text.",
+    "Do not use 'Inter' for Headings; use 'Manrope'.",
+    "Always add 'transition-all duration-200' to interactive elements.",
+    "Never use pure black (#000000); use Slate 900 (#0F172A).",
+    "Ensure all images have 'alt' text.",
+    "Use 'sonner' for toast notifications."
+  ]
+}
