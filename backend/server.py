@@ -45,6 +45,12 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 1440
 ADMIN_EMAIL = "support@technnext.com"
 ADMIN_PASSWORD = "Test@0412"
 
+# Email Configuration
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+if RESEND_API_KEY:
+    resend.api_key = RESEND_API_KEY
+
 SKILLS_LIST = [
     "Java", "Python", "JavaScript", "React", "Angular", "Vue.js", "Node.js",
     "Spring Boot", "Django", "Flask", "FastAPI", ".NET", "C#", "C++",
