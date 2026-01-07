@@ -136,6 +136,7 @@ class CandidateRow(BaseModel):
     status: str
     has_resume: bool
     resume_id: Optional[str] = None
+    candidate_status: str
 
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
