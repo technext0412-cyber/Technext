@@ -7,7 +7,13 @@ export const Landing = () => {
     <div className="min-h-screen bg-background">
       <nav className="glass-header">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="text-2xl font-heading font-bold text-primary">TechNext</div>
+          <div className="flex items-center gap-3">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_consultant-hub-28/artifacts/ecemsrem_HD_Logo_Or.jpg" 
+              alt="TechNext Logo" 
+              className="h-10 w-auto"
+            />
+          </div>
           <div className="flex gap-3">
             <Link to="/login">
               <Button variant="outline" size="sm" data-testid="nav-login-button" className="gap-2">
