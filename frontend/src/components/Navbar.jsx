@@ -15,9 +15,12 @@ export const Navbar = () => {
   return (
     <nav className="glass-header sticky top-0 z-20">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="text-2xl font-heading font-bold text-primary">TechNext</div>
-          <div className="text-sm text-muted-foreground hidden md:block">Candidate Portal</div>
+        <Link to="/" className="flex items-center gap-3">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_consultant-hub-28/artifacts/ecemsrem_HD_Logo_Or.jpg" 
+            alt="TechNext Logo" 
+            className="h-10 w-auto"
+          />
         </Link>
         
         <div className="flex items-center gap-4">
