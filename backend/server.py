@@ -848,6 +848,150 @@ async def get_all_candidates(current_user: dict = Depends(get_current_user)):
         result.append(CandidateRow(
             user_id=candidate["user_id"],
             full_name=candidate["full_name"],
+
+
+async def send_naukri_reminder_email(candidate_email: str, candidate_name: str):
+    """Send Naukri profile update reminder email"""
+    if not RESEND_API_KEY:
+        logger.warning("RESEND_API_KEY not configured, skipping email")
+        return False
+    
+    html_content = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <style>
+            body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
+            .container {{ max-width: 600px; margin: 0 auto; padding: 20px; }}
+            .header {{ background: linear-gradient(135deg, #0056D2 0%, #003380 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }}
+            .content {{ background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }}
+            .button {{ background: #0056D2; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; display: inline-block; margin: 20px 0; }}
+            .footer {{ text-align: center; margin-top: 20px; font-size: 12px; color: #666; }}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>TechNext Reminder</h1>
+            </div>
+            <div class="content">
+                <p>Hi <strong>{candidate_name}</strong>,</p>
+                
+                <p>This is a friendly reminder from <strong>TechNext</strong> to update your Naukri profile today.</p>
+                
+                <p><strong>Why is this important?</strong></p>
+                <ul>
+                    <li>Keeps your profile visible to recruiters</li>
+                    <li>Shows you're actively looking for opportunities</li>
+                    <li>Helps us find better job matches for you</li>
+                    <li>Improves your chances of getting shortlisted</li>
+                </ul>
+                
+                <p>It only takes 2 minutes to update your profile!</p>
+                
+                <p style="margin-top: 25px;">
+                    <strong>After updating, please log in to the TechNext portal and click "I have updated my Naukri profile" to track your activity.</strong>
+                </p>
+                
+                <div style="text-align: center;">
+                    <a href="https://www.naukri.com" class="button">Update Naukri Profile</a>
+                </div>
+                
+                <p style="margin-top: 30px; font-size: 14px; color: #666;">
+                    Thank you for being part of TechNext!<br>
+                    <strong>- TechNext Team</strong>
+                </p>
+            </div>
+            <div class="footer">
+                <p>&copy; {datetime.now().year} TechNext. All rights reserved.</p>
+                <p>TechNext Candidate Automation Portal | www.technnext.com</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    """
+    
+    try:
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [candidate_email],
+            "subject": "⏰ Reminder: Update Your Naukri Profile Today - TechNext",
+            "html": html_content
+        }
+        
+        email = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Reminder email sent to {candidate_email}: {email.get('id')}")
+        return True
+    except Exception as e:
+        logger.error(f"Failed to send reminder email to {candidate_email}: {str(e)}")
+        return False
+
+async def send_daily_reminders():
+    """Send daily reminders to all Active candidates who need to update their Naukri profile"""
+    try:
+        logger.info("Starting daily Naukri reminder job...")
+        
+        # Get all Active candidates who haven't updated in 7+ days or never updated
+        seven_days_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        
+        candidates = await db.profiles.find({
+            "candidate_status": "Active",
+            "$or": [
+                {"naukri_last_updated": {"$lt": seven_days_ago}},
+                {"naukri_last_updated": None}
+            ]
+        }, {"_id": 0}).to_list(1000)
+        
+        sent_count = 0
+        for candidate in candidates:
+            if candidate.get("email"):
+                success = await send_naukri_reminder_email(
+                    candidate["email"],
+                    candidate["full_name"]
+                )
+                if success:
+                    sent_count += 1
+                # Small delay to avoid rate limiting
+                await asyncio.sleep(1)
+        
+        logger.info(f"Daily reminder job completed. Sent {sent_count} emails to {len(candidates)} candidates.")
+    except Exception as e:
+        logger.error(f"Error in daily reminder job: {str(e)}")
+
+# Initialize scheduler
+scheduler = AsyncIOScheduler()
+ist = pytz.timezone('Asia/Kolkata')
+
+# Schedule daily reminders at 8:15 AM IST
+scheduler.add_job(
+    send_daily_reminders,
+    CronTrigger(hour=8, minute=15, timezone=ist),
+    id='daily_naukri_reminder',
+    name='Send daily Naukri profile update reminders',
+    replace_existing=True
+)
+
+@api_router.post("/admin/send-test-reminder")
+async def send_test_reminder(email: EmailStr, name: str, current_user: dict = Depends(get_current_user)):
+    """Admin endpoint to send a test reminder email"""
+    if current_user["type"] != "admin":
+        raise HTTPException(status_code=403, detail="Access denied")
+    
+    success = await send_naukri_reminder_email(email, name)
+    if success:
+        return {"message": f"Test reminder sent to {email}"}
+    else:
+        raise HTTPException(status_code=500, detail="Failed to send test email")
+
+@api_router.post("/admin/trigger-daily-reminders")
+async def trigger_daily_reminders(current_user: dict = Depends(get_current_user)):
+    """Admin endpoint to manually trigger daily reminders"""
+    if current_user["type"] != "admin":
+        raise HTTPException(status_code=403, detail="Access denied")
+    
+    await send_daily_reminders()
+    return {"message": "Daily reminders triggered successfully"}
+
             email=candidate["email"],
             primary_skill=candidate.get("primary_skill", "N/A"),
             total_experience=candidate.get("total_experience", 0.0),
