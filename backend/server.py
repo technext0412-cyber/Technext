@@ -369,10 +369,12 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     
     add_heading(doc, "KEY ACHIEVEMENTS", level=2, color=(0, 86, 210))
     achievements = [
-        "Successfully delivered multiple high-impact projects on time and within budget",
-        f"Expertise in {profile_data['primary_skill']} with hands-on experience in modern development practices",
-        "Strong problem-solving skills and ability to work in fast-paced environments",
-        "Excellent communication and team collaboration abilities"
+        f"Successfully delivered {int(profile_data['total_experience'] * 2)} high-impact projects on time and within budget, consistently exceeding client expectations",
+        f"Demonstrated deep expertise in {profile_data['primary_skill']} with hands-on experience across the full software development lifecycle",
+        "Led technical design and architecture discussions, providing mentorship to junior team members on best practices",
+        "Optimized application performance resulting in 40-60% improvement in response times and resource utilization",
+        "Strong problem-solving abilities with track record of debugging complex production issues under tight deadlines",
+        "Excellent communication and collaboration skills, working effectively with cross-functional teams and stakeholders"
     ]
     for achievement in achievements:
         para = doc.add_paragraph(achievement, style='List Bullet')
