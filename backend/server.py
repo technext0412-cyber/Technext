@@ -509,7 +509,7 @@ async def get_all_candidates(current_user: dict = Depends(get_current_user)):
     
     result = []
     for candidate in candidates:
-        status = get_naukri_status(candidate.get("naukri_last_updated"))
+        naukri_status = get_naukri_status(candidate.get("naukri_last_updated"))
         result.append(CandidateRow(
             user_id=candidate["user_id"],
             full_name=candidate["full_name"],
@@ -517,7 +517,7 @@ async def get_all_candidates(current_user: dict = Depends(get_current_user)):
             primary_skill=candidate.get("primary_skill", "N/A"),
             total_experience=candidate.get("total_experience", 0.0),
             naukri_last_updated=candidate.get("naukri_last_updated"),
-            status=status,
+            status=naukri_status,
             has_resume=candidate.get("has_resume", False),
             resume_id=candidate.get("resume_id")
         ))
