@@ -230,7 +230,7 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     contact_para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     contact_text = f"{profile_data['phone_number']}\n{profile_data['email']}\n{profile_data['preferred_location']}"
     if profile_data.get('naukri_profile_url'):
-        contact_text += f"\nLinkedIn/Portfolio: Available"
+        contact_text += "\nLinkedIn/Portfolio: Available"
     contact_run = contact_para.add_run(contact_text)
     contact_run.font.size = Pt(10)
     contact_run.font.name = 'Arial'
