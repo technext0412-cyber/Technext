@@ -170,6 +170,105 @@ def get_naukri_status(last_updated_str: Optional[str]) -> str:
     if days_diff < 7:
         return "green"
     elif days_diff <= 15:
+
+def generate_comprehensive_projects(primary_skill, secondary_skills):
+    """Generate 3-4 detailed projects with 4-5 bullet points each"""
+    projects = []
+    
+    # Project 1: Primary skill project (5 bullet points)
+    project1_bullets = {
+        "Java": [
+            "Developed enterprise-grade microservices architecture using Spring Boot 2.7+ and Java 11+, implementing RESTful APIs with JWT authentication and role-based access control",
+            "Designed and implemented scalable backend services with PostgreSQL/Oracle databases, optimizing complex queries resulting in 40% performance improvement",
+            "Integrated messaging systems using Apache Kafka for asynchronous processing, handling 10K+ messages/second with fault tolerance and retry mechanisms",
+            "Implemented comprehensive unit and integration testing using JUnit, Mockito, and TestContainers achieving 85%+ code coverage",
+            "Deployed applications on AWS EC2/ECS using Docker containers, configured CI/CD pipelines with Jenkins for automated deployments"
+        ],
+        "Python": [
+            "Built scalable backend services using Python 3.9+ with Django/Flask/FastAPI frameworks, implementing REST APIs with SQLAlchemy ORM and PostgreSQL integration",
+            "Developed data processing pipelines using Pandas and NumPy, processing 1M+ records daily with optimized ETL workflows",
+            "Integrated Redis caching layer reducing database load by 60% and improving API response times from 500ms to 80ms",
+            "Implemented Celery for asynchronous task processing with RabbitMQ message broker, handling background jobs efficiently",
+            "Deployed applications on AWS Lambda and EC2 with auto-scaling groups, configured CloudWatch monitoring and alerting"
+        ],
+        "React": [
+            "Developed modern, responsive single-page applications using React.js 18+ with Redux Toolkit for centralized state management",
+            "Implemented complex UI components with React Hooks (useState, useEffect, useContext, useReducer) and custom hooks for reusable logic",
+            "Integrated RESTful APIs using Axios with interceptors for authentication, error handling, and request/response transformation",
+            "Optimized application performance through code splitting, lazy loading, and React.memo resulting in 50% faster page loads",
+            "Implemented comprehensive testing using Jest and React Testing Library achieving 80%+ test coverage"
+        ],
+        "Node.js": [
+            "Developed high-performance backend services using Node.js 18+ and Express.js, implementing RESTful and GraphQL APIs",
+            "Integrated MongoDB/PostgreSQL databases using Mongoose/Sequelize ORM with optimized indexing strategies",
+            "Implemented Redis caching and session management, reducing API response time by 65%",
+            "Built real-time features using Socket.io for bi-directional communication handling 5K+ concurrent connections",
+            "Deployed microservices on AWS ECS/EKS with Docker containers, configured load balancers and auto-scaling policies"
+        ],
+        "AWS": [
+            "Architected and deployed cloud-native applications on AWS using services including EC2, S3, Lambda, RDS, DynamoDB, and CloudFront",
+            "Implemented Infrastructure as Code using Terraform and CloudFormation, managing multi-environment deployments with version control",
+            "Configured auto-scaling groups, load balancers (ALB/NLB), and CloudWatch monitoring with custom metrics and alarms",
+            "Established CI/CD pipelines using CodePipeline, CodeBuild, and CodeDeploy for automated testing and deployments",
+            "Implemented security best practices including IAM policies, Security Groups, VPC configurations, and encryption at rest/in transit"
+        ]
+    }
+    
+    bullets = project1_bullets.get(primary_skill, project1_bullets["Java"])
+    projects.append({
+        "title": f"{primary_skill} Full-Stack Development",
+        "bullets": bullets
+    })
+    
+    # Add 2-3 more projects from secondary skills
+    secondary_templates = {
+        "Python": [
+            "Designed and implemented data processing pipelines using Python, Pandas, and Apache Airflow for ETL workflows",
+            "Built REST APIs with FastAPI achieving <100ms response times, integrated with PostgreSQL and Redis",
+            "Implemented automated testing with pytest and pytest-cov achieving 90%+ code coverage",
+            "Deployed applications using Docker containers on AWS EC2 with CI/CD automation"
+        ],
+        "React": [
+            "Developed responsive web applications using React.js, Material-UI, and Tailwind CSS",
+            "Implemented state management using Redux/Context API with proper action-reducer patterns",
+            "Integrated third-party APIs and payment gateways (Stripe, PayPal) with error handling",
+            "Optimized bundle size through code splitting and lazy loading, improving performance scores"
+        ],
+        "AWS": [
+            "Deployed scalable applications on AWS using EC2, S3, RDS, Lambda, and API Gateway",
+            "Configured VPC networking, security groups, and IAM policies following least privilege principle",
+            "Implemented monitoring and alerting using CloudWatch and SNS for proactive incident management",
+            "Managed infrastructure using Terraform IaC with state management and version control"
+        ],
+        "Docker": [
+            "Containerized applications using Docker with multi-stage builds for optimized image sizes",
+            "Orchestrated containers using Docker Compose for local development and testing",
+            "Implemented container security scanning and vulnerability assessments",
+            "Configured Docker networking and volumes for persistent data management"
+        ],
+        "MongoDB": [
+            "Designed NoSQL database schemas for MongoDB with proper indexing strategies",
+            "Implemented aggregation pipelines for complex data queries and analytics",
+            "Managed replica sets and sharding for high availability and horizontal scaling",
+            "Optimized query performance through indexing and query pattern analysis"
+        ],
+        "DevOps": [
+            "Implemented end-to-end CI/CD pipelines using Jenkins/GitLab CI for automated deployments",
+            "Configured Kubernetes clusters for container orchestration with Helm charts",
+            "Established monitoring stack using Prometheus, Grafana, and ELK for observability",
+            "Automated infrastructure provisioning using Ansible and Terraform"
+        ]
+    }
+    
+    for i, skill in enumerate(secondary_skills[:2], 2):
+        if skill in secondary_templates:
+            projects.append({
+                "title": f"{skill} Implementation & Integration",
+                "bullets": secondary_templates[skill]
+            })
+    
+    return projects
+
         return "yellow"
     else:
         return "red"
