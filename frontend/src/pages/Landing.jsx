@@ -102,7 +102,7 @@ export const Landing = () => {
 
       <footer className="bg-background border-t border-border py-8">
         <div className="max-w-7xl mx-auto px-6 text-center text-sm text-muted-foreground">
-          <p>&copy; 2024 TechNext. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} TechNext. All rights reserved.</p>
         </div>
       </footer>
     </div>
