@@ -463,11 +463,11 @@ async def download_resume(resume_id: str, current_user: dict = Depends(get_curre
         raise HTTPException(status_code=403, detail="Access denied")
     
     profile = await db.profiles.find_one({"user_id": resume["user_id"]}, {"_id": 0})
-    filename = f"{profile['full_name'].replace(' ', '_')}_Resume.pdf"
+    filename = f"{profile['full_name'].replace(' ', '_')}_Resume.docx"
     
     return StreamingResponse(
-        io.BytesIO(resume["pdf_data"]),
-        media_type="application/pdf",
+        io.BytesIO(resume["docx_data"]),
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
 
