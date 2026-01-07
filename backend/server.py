@@ -272,10 +272,6 @@ def generate_comprehensive_projects(primary_skill, secondary_skills):
     
     return projects
 
-        return "yellow"
-    else:
-        return "red"
-
 def add_heading(doc, text, level=1, color=None):
     heading = doc.add_heading(level=level)
     run = heading.add_run(text)
