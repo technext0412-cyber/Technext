@@ -1038,6 +1038,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    """Start the scheduler on application startup"""
+    scheduler.start()
+    logger.info("Scheduler started - Daily reminders scheduled for 8:15 AM IST")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
+    """Cleanup on shutdown"""
+    scheduler.shutdown()
     client.close()
+    logger.info("Application shutdown complete")
