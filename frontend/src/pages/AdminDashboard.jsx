@@ -172,7 +172,8 @@ export const AdminDashboard = () => {
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Primary Skill</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Experience</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Last Updated</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Status</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Naukri Status</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Candidate Status</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Resume</th>
                   </tr>
                 </thead>
