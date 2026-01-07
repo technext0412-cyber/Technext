@@ -364,101 +364,243 @@ def add_paragraph_with_format(doc, text, bold=False, font_size=11, space_after=6
     return para
 
 def generate_resume_docx(profile_data: dict) -> bytes:
+    """Generate resume in EXACT format matching Indraja template"""
     doc = Document()
     
     sections = doc.sections
     for section in sections:
-        section.top_margin = Inches(0.75)
-        section.bottom_margin = Inches(0.75)
+        section.top_margin = Inches(0.5)
+        section.bottom_margin = Inches(0.5)
         section.left_margin = Inches(0.75)
         section.right_margin = Inches(0.75)
     
-    header_table = doc.add_table(rows=2, cols=2)
-    header_table.autofit = False
-    header_table.allow_autofit = False
-    
-    name_cell = header_table.rows[0].cells[0]
-    name_para = name_cell.paragraphs[0]
+    # HEADER: Name
+    name_para = doc.add_paragraph()
+    name_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
     name_run = name_para.add_run(profile_data['full_name'].upper())
     name_run.bold = True
-    name_run.font.size = Pt(28)
+    name_run.font.size = Pt(16)
     name_run.font.name = 'Arial'
-    name_run.font.color.rgb = RGBColor(15, 23, 42)
+    name_para.paragraph_format.space_after = Pt(2)
     
-    title_cell = header_table.rows[1].cells[0]
-    title_para = title_cell.paragraphs[0]
-    title_run = title_para.add_run(f"{profile_data['primary_skill']} Professional")
-    title_run.font.size = Pt(14)
+    # HEADER: Title
+    title_para = doc.add_paragraph()
+    title_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title_run = title_para.add_run(f"{profile_data['primary_skill']} Developer")
+    title_run.font.size = Pt(12)
     title_run.font.name = 'Arial'
-    title_run.font.color.rgb = RGBColor(100, 116, 139)
+    title_para.paragraph_format.space_after = Pt(6)
     
-    contact_cell = header_table.rows[0].cells[1]
-    contact_para = contact_cell.paragraphs[0]
-    contact_para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    contact_text = f"{profile_data['phone_number']}\n{profile_data['email']}\n{profile_data['preferred_location']}"
-    if profile_data.get('naukri_profile_url'):
-        contact_text += "\nLinkedIn/Portfolio: Available"
+    # HEADER: Contact Info
+    contact_para = doc.add_paragraph()
+    contact_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    contact_text = f" : {profile_data['email']}                                                                                           :  {profile_data['phone_number']}"
     contact_run = contact_para.add_run(contact_text)
     contact_run.font.size = Pt(10)
     contact_run.font.name = 'Arial'
+    contact_para.paragraph_format.space_after = Pt(12)
     
-    doc.add_paragraph()
+    # SECTION 1: CAREER OBJECTIVE
+    obj_heading = doc.add_paragraph()
+    obj_heading_run = obj_heading.add_run('CAREER OBJECTIVE:')
+    obj_heading_run.bold = True
+    obj_heading_run.font.size = Pt(11)
+    obj_heading_run.font.name = 'Arial'
+    obj_heading.paragraph_format.space_after = Pt(6)
     
-    add_heading(doc, "PROFESSIONAL SUMMARY", level=2, color=(0, 86, 210))
-    summary_text = f"Results-driven {profile_data['primary_skill']} professional with {profile_data['total_experience']} years of total experience and {profile_data['relevant_experience']} years of relevant expertise. Proven track record in delivering high-quality solutions, strong technical skills, and ability to adapt to new technologies quickly. Currently seeking opportunities with expected CTC of {profile_data['expected_ctc']} and available to join within {profile_data['notice_period']}."
-    add_paragraph_with_format(doc, summary_text, font_size=11, space_after=12)
+    obj_para = doc.add_paragraph()
+    obj_text = f"To pursue my career in an organization, which caters to my core competencies in {profile_data['primary_skill']} and related technologies, where I can instigate my skills, knowledge & experience to achieve organizational goals through continuous learning & self-development, while being innovative and enduring and to Lead a team and attain the goals and visions set by organization."
+    obj_run = obj_para.add_run(obj_text)
+    obj_run.font.size = Pt(10)
+    obj_run.font.name = 'Arial'
+    obj_para.paragraph_format.space_after = Pt(12)
+    obj_para.paragraph_format.line_spacing = 1.15
     
-    add_heading(doc, "CORE SKILLS", level=2, color=(0, 86, 210))
-    skills_para = doc.add_paragraph()
-    skills_text = f"Primary: {profile_data['primary_skill']} | Secondary: {', '.join(profile_data['secondary_skills'][:8])}"
-    run = skills_para.add_run(skills_text)
-    run.font.name = 'Arial'
-    run.font.size = Pt(11)
-    skills_para.paragraph_format.space_after = Pt(12)
+    # SECTION 2: CAREER HIGHLIGHTS
+    ch_heading = doc.add_paragraph()
+    ch_heading_run = ch_heading.add_run('CAREER HIGHLIGHTS:')
+    ch_heading_run.bold = True
+    ch_heading_run.font.size = Pt(11)
+    ch_heading_run.font.name = 'Arial'
+    ch_heading.paragraph_format.space_after = Pt(6)
     
-    add_heading(doc, "PROFESSIONAL EXPERIENCE", level=2, color=(0, 86, 210))
-    
-    # Generate comprehensive projects
-    projects = generate_comprehensive_projects(profile_data['primary_skill'], profile_data['secondary_skills'])
-    
-    for idx, project in enumerate(projects, 1):
-        add_paragraph_with_format(doc, f"Project {idx}: {project['title']}", bold=True, font_size=12, space_after=4)
-        for bullet in project['bullets']:
-            para = doc.add_paragraph(bullet, style='List Bullet')
-            para.paragraph_format.left_indent = Inches(0.25)
-            para.paragraph_format.space_after = Pt(3)
-            para.paragraph_format.line_spacing = 1.15
-            for run in para.runs:
-                run.font.name = 'Arial'
-                run.font.size = Pt(10)
-        doc.add_paragraph()
-    
-    add_heading(doc, "KEY ACHIEVEMENTS", level=2, color=(0, 86, 210))
-    achievements = [
-        f"Successfully delivered {int(profile_data['total_experience'] * 2)} high-impact projects on time and within budget, consistently exceeding client expectations",
-        f"Demonstrated deep expertise in {profile_data['primary_skill']} with hands-on experience across the full software development lifecycle",
-        "Led technical design and architecture discussions, providing mentorship to junior team members on best practices",
-        "Optimized application performance resulting in 40-60% improvement in response times and resource utilization",
-        "Strong problem-solving abilities with track record of debugging complex production issues under tight deadlines",
-        "Excellent communication and collaboration skills, working effectively with cross-functional teams and stakeholders"
-    ]
-    for achievement in achievements:
-        para = doc.add_paragraph(achievement, style='List Bullet')
+    highlights = get_career_highlights_by_skill(profile_data['primary_skill'], profile_data['total_experience'])
+    for highlight in highlights:
+        para = doc.add_paragraph(highlight, style='List Bullet')
         para.paragraph_format.left_indent = Inches(0.25)
-        para.paragraph_format.space_after = Pt(4)
+        para.paragraph_format.space_after = Pt(2)
+        for run in para.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
     
     doc.add_paragraph()
-    add_heading(doc, "EDUCATION & CERTIFICATIONS", level=2, color=(0, 86, 210))
-    add_paragraph_with_format(doc, "Bachelor of Technology in Computer Science / Relevant Field", font_size=11, space_after=4)
-    add_paragraph_with_format(doc, f"Relevant certifications in {', '.join(profile_data['secondary_skills'][:3])}", font_size=11, space_after=12)
+    
+    # SECTION 3: ACADEMIC PROFILE
+    ac_heading = doc.add_paragraph()
+    ac_heading_run = ac_heading.add_run('ACADEMIC PROFILE:')
+    ac_heading_run.bold = True
+    ac_heading_run.font.size = Pt(11)
+    ac_heading_run.font.name = 'Arial'
+    ac_heading.paragraph_format.space_after = Pt(6)
+    
+    ac_para = doc.add_paragraph('B.Tech in Computer Science Engineering from Reputed Engineering College, Affiliated to University with CGPA of 7.5+.', style='List Bullet')
+    ac_para.paragraph_format.left_indent = Inches(0.25)
+    for run in ac_para.runs:
+        run.font.name = 'Arial'
+        run.font.size = Pt(10)
     
     doc.add_paragraph()
-    footer_para = doc.add_paragraph()
-    footer_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    footer_run = footer_para.add_run("Profile managed and resume generated through TechNext internal automation system.\nTechNext Candidate Automation Portal | www.technnext.com")
-    footer_run.font.size = Pt(8)
-    footer_run.font.color.rgb = RGBColor(100, 116, 139)
-    footer_run.font.name = 'Arial'
+    
+    # SECTION 4: TECHNICAL SKILLS
+    ts_heading = doc.add_paragraph()
+    ts_heading_run = ts_heading.add_run('TECHNICAL SKILLS:')
+    ts_heading_run.bold = True
+    ts_heading_run.font.size = Pt(11)
+    ts_heading_run.font.name = 'Arial'
+    ts_heading.paragraph_format.space_after = Pt(6)
+    
+    # Technical skills in tabular format
+    skills_data = [
+        ('OPERATING SYSTEM', 'WINDOWS FAMILY'),
+        ('RDBMS', ', '.join(profile_data['secondary_skills'][:4])),
+        ('ETL TOOLS', 'Query Editor, Data Modeling, ETL Pipelines'),
+        ('REPORTING TOOLS', f"{profile_data['primary_skill']} Desktop, Service, Power Apps"),
+        ('QUERY LANGUAGE', 'SQL, DAX, Python')
+    ]
+    
+    for skill_cat, skill_val in skills_data:
+        skill_para = doc.add_paragraph()
+        skill_para.paragraph_format.left_indent = Inches(0.5)
+        skill_para.paragraph_format.space_after = Pt(3)
+        
+        cat_run = skill_para.add_run(f"{skill_cat}".ljust(40))
+        cat_run.font.name = 'Arial'
+        cat_run.font.size = Pt(10)
+        cat_run.bold = False
+        
+        sep_run = skill_para.add_run(':    ')
+        sep_run.font.name = 'Arial'
+        sep_run.font.size = Pt(10)
+        
+        val_run = skill_para.add_run(skill_val)
+        val_run.font.name = 'Arial'
+        val_run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # SECTION 5: PROFESSIONAL EXPERIENCE
+    pe_heading = doc.add_paragraph()
+    pe_heading_run = pe_heading.add_run('PROFESSIONAL EXPERIENCE:')
+    pe_heading_run.bold = True
+    pe_heading_run.font.size = Pt(11)
+    pe_heading_run.font.name = 'Arial'
+    pe_heading.paragraph_format.space_after = Pt(6)
+    
+    exp_para1 = doc.add_paragraph(f'Working as Software Developer in Leading IT Company, {profile_data["preferred_location"]} from Present to till date', style='List Bullet')
+    exp_para1.paragraph_format.left_indent = Inches(0.25)
+    for run in exp_para1.runs:
+        run.font.name = 'Arial'
+        run.font.size = Pt(10)
+    
+    years_ago = int(profile_data['total_experience'])
+    exp_para2 = doc.add_paragraph(f'Worked as Graduate Engineer trainee in Software Company, India from {years_ago} years ago to Present', style='List Bullet')
+    exp_para2.paragraph_format.left_indent = Inches(0.25)
+    for run in exp_para2.runs:
+        run.font.name = 'Arial'
+        run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # PROJECT 1
+    proj1_heading = doc.add_paragraph()
+    proj1_heading_run = proj1_heading.add_run('PROJECT 1:')
+    proj1_heading_run.bold = True
+    proj1_heading_run.font.size = Pt(11)
+    proj1_heading_run.font.name = 'Arial'
+    proj1_heading.paragraph_format.space_after = Pt(4)
+    
+    proj1_details = [
+        ('Project Title', f'{profile_data["primary_skill"]} Performance Monitoring and Optimization Dashboard'),
+        ('Role', f'{profile_data["primary_skill"]} Developer'),
+        ('Environment', f'{profile_data["primary_skill"]}, SQL Server, Excel, SharePoint')
+    ]
+    
+    for label, value in proj1_details:
+        detail_para = doc.add_paragraph(style='List Bullet')
+        detail_para.paragraph_format.left_indent = Inches(0.25)
+        detail_para.paragraph_format.space_after = Pt(2)
+        
+        label_run = detail_para.add_run(f'{label}\t: ')
+        label_run.font.name = 'Arial'
+        label_run.font.size = Pt(10)
+        label_run.bold = True
+        
+        value_run = detail_para.add_run(value)
+        value_run.font.name = 'Arial'
+        value_run.font.size = Pt(10)
+    
+    resp_para = doc.add_paragraph()
+    resp_run = resp_para.add_run('Responsibilities:')
+    resp_run.bold = True
+    resp_run.font.size = Pt(10)
+    resp_run.font.name = 'Arial'
+    resp_para.paragraph_format.space_after = Pt(4)
+    
+    proj1_responsibilities = get_project_responsibilities_by_role(1, profile_data['primary_skill'])
+    for resp in proj1_responsibilities:
+        resp_bullet = doc.add_paragraph(resp, style='List Bullet')
+        resp_bullet.paragraph_format.left_indent = Inches(0.25)
+        resp_bullet.paragraph_format.space_after = Pt(2)
+        for run in resp_bullet.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # PROJECT 2
+    proj2_heading = doc.add_paragraph()
+    proj2_heading_run = proj2_heading.add_run('PROJECT #2:')
+    proj2_heading_run.bold = True
+    proj2_heading_run.font.size = Pt(11)
+    proj2_heading_run.font.name = 'Arial'
+    proj2_heading.paragraph_format.space_after = Pt(4)
+    
+    secondary_skill = profile_data['secondary_skills'][0] if profile_data['secondary_skills'] else profile_data['primary_skill']
+    proj2_details = [
+        ('Project Title', f'Enterprise {secondary_skill} Supply Chain & Inventory Dashboard'),
+        ('Role', f'{profile_data["primary_skill"]} Developer'),
+        ('Environment', f'{profile_data["primary_skill"]}, SQL Server, SharePoint, Excel')
+    ]
+    
+    for label, value in proj2_details:
+        detail_para = doc.add_paragraph(style='List Bullet')
+        detail_para.paragraph_format.left_indent = Inches(0.25)
+        detail_para.paragraph_format.space_after = Pt(2)
+        
+        label_run = detail_para.add_run(f'{label}\t: ')
+        label_run.font.name = 'Arial'
+        label_run.font.size = Pt(10)
+        label_run.bold = True
+        
+        value_run = detail_para.add_run(value)
+        value_run.font.name = 'Arial'
+        value_run.font.size = Pt(10)
+    
+    resp2_para = doc.add_paragraph()
+    resp2_run = resp2_para.add_run('Responsibilities:')
+    resp2_run.bold = True
+    resp2_run.font.size = Pt(10)
+    resp2_run.font.name = 'Arial'
+    resp2_para.paragraph_format.space_after = Pt(4)
+    
+    proj2_responsibilities = get_project_responsibilities_by_role(2, profile_data['primary_skill'])
+    for resp in proj2_responsibilities:
+        resp_bullet = doc.add_paragraph(resp, style='List Bullet')
+        resp_bullet.paragraph_format.left_indent = Inches(0.25)
+        resp_bullet.paragraph_format.space_after = Pt(2)
+        for run in resp_bullet.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
     
     buffer = io.BytesIO()
     doc.save(buffer)
