@@ -61,6 +61,16 @@ export const AdminDashboard = () => {
     }
   };
 
+  const handleStatusChange = async (userId, newStatus) => {
+    try {
+      await api.put(`/admin/candidate/${userId}/status?candidate_status=${newStatus}`);
+      toast.success('Candidate status updated successfully');
+      loadDashboardData();
+    } catch (error) {
+      toast.error('Failed to update candidate status');
+    }
+  };
+
   const getStatusBadge = (status) => {
     const statusConfig = {
       green: { color: 'status-badge-green', icon: CheckCircle, text: 'Active' },
