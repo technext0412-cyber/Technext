@@ -860,6 +860,25 @@ async def get_all_candidates(current_user: dict = Depends(get_current_user)):
     
     return result
 
+@api_router.put("/admin/candidate/{user_id}/status")
+async def update_candidate_status(user_id: str, candidate_status: str, current_user: dict = Depends(get_current_user)):
+    if current_user["type"] != "admin":
+        raise HTTPException(status_code=403, detail="Access denied")
+    
+    if candidate_status not in ["Active", "Dropped", "Offer Letter Received"]:
+        raise HTTPException(status_code=400, detail="Invalid status")
+    
+    result = await db.profiles.update_one(
+        {"user_id": user_id},
+        {"$set": {"candidate_status": candidate_status}}
+    )
+    
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="Candidate not found")
+    
+    return {"message": "Candidate status updated successfully", "status": candidate_status}
+
+
 async def send_naukri_reminder_email(candidate_email: str, candidate_name: str):
     """Send Naukri profile update reminder email"""
     if not RESEND_API_KEY:
