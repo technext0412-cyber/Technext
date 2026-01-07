@@ -174,8 +174,75 @@ def get_naukri_status(last_updated_str: Optional[str]) -> str:
     else:
         return "red"
 
-def generate_comprehensive_projects(primary_skill, secondary_skills):
-    """Generate 3-4 detailed projects with 4-5 bullet points each"""
+def get_career_highlights_by_skill(primary_skill, experience):
+    """Generate 20+ career highlights bullet points based on skill"""
+    base_highlights = [
+        f"Having total {experience}+ years of experience and around {experience} years relevant on {primary_skill}",
+        "Implemented business functionality to created calculated tables, measures, and columns using different kinds of DAX functions",
+        "Created Dynamic Multilingual reports with advanced visualizations",
+        "Worked on different native visualizations (table, matrix, kpi, gauge, various types of charts, and maps) and custom visualizations",
+        "Used different types of slicers, filters (static and dynamic), cards, KPIs, and gauges",
+        "Worked with Edit Interactions and Sync slicers for interactive reporting",
+        "Worked with Dataflow, live connection and SharePoint integration",
+        "Implemented Extract and Transform operations extensively in data preparation",
+        "Created Dynamic time-based calculations like MTD, QTD, YTD etc",
+        "Created reports with drill up, drill down and drill through options",
+        "Worked on creating different types of relationships between two or more tables in the data model",
+        "Created Bookmarks for easy navigation between report pages",
+        "Installed and configured Enterprise gateway and Personal gateway",
+        "Experience in sharing reports and created alerts for automated notifications",
+        "Having good experience in maintaining documentation for all mapping related data",
+        "Creating automated workflows to optimize business processes and reduce manual effort",
+        "Adept at identifying opportunities to automate repetitive tasks and streamline operations",
+        "Experience in Data Gateway for data refreshing and scheduling",
+        "Published Reports and Dashboards and made them available in Service to clients and mobile apps",
+        "Good at database concepts (joins, sub queries, views, and procedures)",
+        "A self-motivated, quick learner and reliable team player with a set of strong technical skills"
+    ]
+    return base_highlights
+
+def get_project_responsibilities_by_role(project_num, primary_skill):
+    """Generate project-specific responsibilities (15+ bullets for Project 1, 12+ for Project 2)"""
+    
+    if project_num == 1:
+        # Project 1: 15+ responsibilities
+        return [
+            f"Worked on various {primary_skill} Visuals and Visual Properties including Pie Chart, Funnel, Scatter Bar Chart and Column Charts etc",
+            "Worked with Line Charts, Gantt Charts for Customized Visualizations",
+            "Having experience on Divergent Properties, Conditional Formatting, Column Formatting and Table Bars",
+            "Worked with Column (Field) Grouping, Hierarchies Creations and Usage",
+            "Worked on Drill-Ups, Drilldowns, Expand Fields to next level and Expand All Levels",
+            "Working with various Visualizations for Maps and Interactive Visuals including Slicers and Visual Sync",
+            "Working with Field Properties, Modelling Options and Formatting Options for Comparative Reporting",
+            "Working with Desktop Options, Settings and Show Data / See Records Options",
+            "Experience with Cloud Configurations and Workspace Creations & Settings",
+            "Working with Report Publish options from Desktop to Service",
+            "Creating Dashboards with Tiles and Pins from Reports, Insights and Workbooks",
+            "Implement DAX Measures and Calculations for various Business Aggregations",
+            "Sharing Reports, Dashboards, Organizational Content Packs and App Workspace",
+            "Developed custom report tool tips for different reports to showcase multiple data points",
+            "Created Partitions, Actions, Aggregations and KPIs for performance optimization"
+        ]
+    else:
+        # Project 2: 12+ responsibilities
+        return [
+            "Extracting data from different kind of source systems and cleansing by applying business rules",
+            "Building the relationships between the various dimension and fact tables",
+            f"Creating calculated measures and columns with {primary_skill} functions",
+            "Created Partitions, Actions, Aggregations and KPI's",
+            "Developed custom report tool tips for different reports to showcase the multiple data points in one report",
+            "Used Table, Matrix, Bar, Card, Gauge, Slicers and Line charts visualizations",
+            "Worked on On-Premises Gateway to refresh the data sources/creating a live connection",
+            "Developed packages for the conversion of different source systems to target database",
+            "Creating Database objects - tables, views, functions and developing procedures",
+            "Responsible for building the reports and deploy into Service",
+            "Responsible for building dashboards in Service for end users",
+            "Published reports and schedule the data sets for automatic refresh",
+            "Sharing the Dashboards to end users with appropriate permissions"
+        ]
+
+def generate_comprehensive_projects_old(primary_skill, secondary_skills):
+    """OLD VERSION - Generate 3-4 detailed projects with 4-5 bullet points each"""
     projects = []
     
     # Project 1: Primary skill project (5 bullet points)
