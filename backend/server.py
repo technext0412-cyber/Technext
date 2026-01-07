@@ -170,6 +170,9 @@ def get_naukri_status(last_updated_str: Optional[str]) -> str:
     if days_diff < 7:
         return "green"
     elif days_diff <= 15:
+        return "yellow"
+    else:
+        return "red"
 
 def generate_comprehensive_projects(primary_skill, secondary_skills):
     """Generate 3-4 detailed projects with 4-5 bullet points each"""
