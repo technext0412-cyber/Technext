@@ -352,14 +352,20 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     
     add_heading(doc, "PROFESSIONAL EXPERIENCE", level=2, color=(0, 86, 210))
     
-    primary_project = PROJECT_TEMPLATES.get(profile_data['primary_skill'], PROJECT_TEMPLATES["Java"])
-    add_paragraph_with_format(doc, f"Project 1: {profile_data['primary_skill']} Development", bold=True, font_size=12, space_after=4)
-    add_paragraph_with_format(doc, primary_project, font_size=11, space_after=12)
+    # Generate comprehensive projects
+    projects = generate_comprehensive_projects(profile_data['primary_skill'], profile_data['secondary_skills'])
     
-    for i, skill in enumerate(profile_data['secondary_skills'][:2], 2):
-        if skill in PROJECT_TEMPLATES:
-            add_paragraph_with_format(doc, f"Project {i}: {skill} Implementation", bold=True, font_size=12, space_after=4)
-            add_paragraph_with_format(doc, PROJECT_TEMPLATES[skill], font_size=11, space_after=12)
+    for idx, project in enumerate(projects, 1):
+        add_paragraph_with_format(doc, f"Project {idx}: {project['title']}", bold=True, font_size=12, space_after=4)
+        for bullet in project['bullets']:
+            para = doc.add_paragraph(bullet, style='List Bullet')
+            para.paragraph_format.left_indent = Inches(0.25)
+            para.paragraph_format.space_after = Pt(3)
+            para.paragraph_format.line_spacing = 1.15
+            for run in para.runs:
+                run.font.name = 'Arial'
+                run.font.size = Pt(10)
+        doc.add_paragraph()
     
     add_heading(doc, "KEY ACHIEVEMENTS", level=2, color=(0, 86, 210))
     achievements = [
