@@ -848,7 +848,17 @@ async def get_all_candidates(current_user: dict = Depends(get_current_user)):
         result.append(CandidateRow(
             user_id=candidate["user_id"],
             full_name=candidate["full_name"],
-
+            email=candidate["email"],
+            primary_skill=candidate.get("primary_skill", "N/A"),
+            total_experience=candidate.get("total_experience", 0.0),
+            naukri_last_updated=candidate.get("naukri_last_updated"),
+            status=status,
+            has_resume=candidate.get("has_resume", False),
+            resume_id=candidate.get("resume_id"),
+            candidate_status=candidate_status
+        ))
+    
+    return result
 
 async def send_naukri_reminder_email(candidate_email: str, candidate_name: str):
     """Send Naukri profile update reminder email"""
