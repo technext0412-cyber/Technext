@@ -108,6 +108,7 @@ class ProfileUpdate(BaseModel):
     notice_period: Optional[str] = None
     preferred_location: Optional[str] = None
     naukri_profile_url: Optional[str] = None
+    candidate_status: Optional[str] = None
 
 class NaukriUpdateResponse(BaseModel):
     message: str
