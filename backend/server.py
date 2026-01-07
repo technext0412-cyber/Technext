@@ -1002,36 +1002,6 @@ async def trigger_daily_reminders(current_user: dict = Depends(get_current_user)
     await send_daily_reminders()
     return {"message": "Daily reminders triggered successfully"}
 
-            email=candidate["email"],
-            primary_skill=candidate.get("primary_skill", "N/A"),
-            total_experience=candidate.get("total_experience", 0.0),
-            naukri_last_updated=candidate.get("naukri_last_updated"),
-            status=status,
-            has_resume=candidate.get("has_resume", False),
-            resume_id=candidate.get("resume_id"),
-            candidate_status=candidate_status
-        ))
-    
-    return result
-
-@api_router.put("/admin/candidate/{user_id}/status")
-async def update_candidate_status(user_id: str, candidate_status: str, current_user: dict = Depends(get_current_user)):
-    if current_user["type"] != "admin":
-        raise HTTPException(status_code=403, detail="Access denied")
-    
-    if candidate_status not in ["Active", "Dropped", "Offer Letter Received"]:
-        raise HTTPException(status_code=400, detail="Invalid status")
-    
-    result = await db.profiles.update_one(
-        {"user_id": user_id},
-        {"$set": {"candidate_status": candidate_status}}
-    )
-    
-    if result.modified_count == 0:
-        raise HTTPException(status_code=404, detail="Candidate not found")
-    
-    return {"message": "Candidate status updated successfully", "status": candidate_status}
-
 app.include_router(api_router)
 
 app.add_middleware(
