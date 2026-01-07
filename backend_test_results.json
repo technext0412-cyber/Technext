@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-01-07T16:40:09.876809",
+  "total_tests": 20,
+  "passed_tests": 18,
+  "success_rate": "90.0%",
+  "test_details": [
+    {
+      "test": "Root API Endpoint",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Skills Endpoint",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Skills Content Validation",
+      "status": "PASSED",
+      "details": "Found 46 skills"
+    },
+    {
+      "test": "Candidate Signup",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Candidate Token Received",
+      "status": "PASSED",
+      "details": "JWT token obtained"
+    },
+    {
+      "test": "Admin Login",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Admin Token Validation",
+      "status": "PASSED",
+      "details": "Admin role confirmed"
+    },
+    {
+      "test": "Get Candidate Profile",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Update Candidate Profile",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Naukri Profile Update",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Resume Generation",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Resume ID Received",
+      "status": "PASSED",
+      "details": "Resume ID: e9ac03a2-4f37-45e1-a1fd-2effa4089539"
+    },
+    {
+      "test": "Resume Download",
+      "status": "PASSED",
+      "details": "PDF downloaded, size: 4210 bytes"
+    },
+    {
+      "test": "Admin Dashboard Stats",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Admin Stats Fields Validation",
+      "status": "PASSED",
+      "details": "All required fields present: {'total_candidates': 1, 'updated_today': 1, 'pending_update': 0, 'resume_generated': 1}"
+    },
+    {
+      "test": "Admin Candidates List",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Admin Candidates Format",
+      "status": "PASSED",
+      "details": "Received 1 candidates"
+    },
+    {
+      "test": "Candidate Data Structure",
+      "status": "PASSED",
+      "details": "All required fields present"
+    },
+    {
+      "test": "Unauthorized Profile Access",
+      "status": "FAILED",
+      "details": "Status: 403, Expected: 401, Response: {'detail': 'Not authenticated'}"
+    },
+    {
+      "test": "Unauthorized Admin Access",
+      "status": "FAILED",
+      "details": "Status: 403, Expected: 401, Response: {'detail': 'Not authenticated'}"
+    }
+  ]
+}
