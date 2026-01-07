@@ -407,7 +407,7 @@ export const CandidateDashboard = () => {
                     variant="secondary"
                   >
                     <Download className="h-4 w-4" />
-                    Download Resume (PDF)
+                    Download Resume (DOCX)
                   </Button>
                 )}
               </CardContent>
