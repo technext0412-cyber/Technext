@@ -433,12 +433,12 @@ async def generate_resume(current_user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=400, detail="Please complete your profile before generating resume")
     
     resume_id = str(uuid.uuid4())
-    pdf_data = generate_resume_pdf(profile)
+    docx_data = generate_resume_docx(profile)
     
     resume_doc = {
         "resume_id": resume_id,
         "user_id": current_user["sub"],
-        "pdf_data": pdf_data,
+        "docx_data": docx_data,
         "generated_at": datetime.now(timezone.utc).isoformat()
     }
     await db.resumes.insert_one(resume_doc)
