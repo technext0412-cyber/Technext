@@ -441,7 +441,7 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     # HEADER: Contact Info
     contact_para = doc.add_paragraph()
     contact_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    contact_text = f" : {profile_data['email']}                                                                                           :  {profile_data['phone_number']}"
+    contact_text = f"Email: {profile_data['email']}                                                                                           Mobile:  {profile_data['phone_number']}"
     contact_run = contact_para.add_run(contact_text)
     contact_run.font.size = Pt(10)
     contact_run.font.name = 'Arial'
@@ -674,7 +674,7 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     # HEADER: Contact Info
     contact_para = doc.add_paragraph()
     contact_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    contact_text = f" : {profile_data['email']}                                                                                           :  {profile_data['phone_number']}"
+    contact_text = f"Email: {profile_data['email']}                                                                                           Mobile:  {profile_data['phone_number']}"
     contact_run = contact_para.add_run(contact_text)
     contact_run.font.size = Pt(10)
     contact_run.font.name = 'Arial'
