@@ -310,6 +310,22 @@ export const CandidateDashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* Comprehensive Profile Edit Modal */}
+      <Dialog open={editMode} onOpenChange={setEditMode}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Edit Complete Profile</DialogTitle>
+            <DialogDescription>Fill in all details for better resume generation</DialogDescription>
+          </DialogHeader>
+          <ComprehensiveProfileForm
+            profile={profile}
+            skills={skills}
+            onSave={handleUpdateProfile}
+            onCancel={() => setEditMode(false)}
+          />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
