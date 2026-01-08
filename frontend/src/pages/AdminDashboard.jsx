@@ -82,6 +82,26 @@ export const AdminDashboard = () => {
     }
   };
 
+  const handleDeleteCandidate = async (userId, fullName) => {
+    try {
+      await api.delete(`/admin/candidate/${userId}`);
+      toast.success(`${fullName} deleted successfully`);
+      loadDashboardData();
+    } catch (error) {
+      toast.error('Failed to delete candidate');
+    }
+  };
+
+  const handleGenerateResume = async (userId, fullName) => {
+    try {
+      const response = await api.post(`/admin/candidate/${userId}/generate-resume`);
+      toast.success(`Resume generated for ${fullName}`);
+      loadDashboardData();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'Failed to generate resume');
+    }
+  };
+
   const getStatusBadge = (status) => {
     const statusConfig = {
       green: { color: 'status-badge-green', icon: CheckCircle, text: 'Active' },
