@@ -159,118 +159,16 @@ export const CandidateDashboard = () => {
                   </CardTitle>
                   <CardDescription>Complete your profile to generate resume</CardDescription>
                 </div>
-                <Dialog open={editMode} onOpenChange={setEditMode}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" size="sm" data-testid="edit-profile-button" className="gap-2">
-                      <Edit className="h-4 w-4" />
-                      Edit Profile
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                    <DialogHeader>
-                      <DialogTitle>Edit Profile</DialogTitle>
-                      <DialogDescription>Update your professional information</DialogDescription>
-                    </DialogHeader>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
-                      <div>
-                        <Label>Full Name</Label>
-                        <Input
-                          data-testid="profile-fullname-input"
-                          value={formData.full_name || ''}
-                          onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Phone Number</Label>
-                        <Input
-                          data-testid="profile-phone-input"
-                          value={formData.phone_number || ''}
-                          onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Total Experience (Years)</Label>
-                        <Input
-                          data-testid="profile-totalexp-input"
-                          type="number"
-                          step="0.5"
-                          value={formData.total_experience || ''}
-                          onChange={(e) => setFormData({ ...formData, total_experience: parseFloat(e.target.value) })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Relevant Experience (Years)</Label>
-                        <Input
-                          data-testid="profile-relevantexp-input"
-                          type="number"
-                          step="0.5"
-                          value={formData.relevant_experience || ''}
-                          onChange={(e) => setFormData({ ...formData, relevant_experience: parseFloat(e.target.value) })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Primary Skill</Label>
-                        <Select
-                          options={skills.map(s => ({ value: s, label: s }))}
-                          value={formData.primary_skill ? { value: formData.primary_skill, label: formData.primary_skill } : null}
-                          onChange={(option) => setFormData({ ...formData, primary_skill: option.value })}
-                          className="mt-1"
-                          classNamePrefix="select"
-                        />
-                      </div>
-                      <div>
-                        <Label>Secondary Skills</Label>
-                        <Select
-                          isMulti
-                          options={skills.map(s => ({ value: s, label: s }))}
-                          value={formData.secondary_skills?.map(s => ({ value: s, label: s })) || []}
-                          onChange={(options) => setFormData({ ...formData, secondary_skills: options.map(o => o.value) })}
-                          className="mt-1"
-                          classNamePrefix="select"
-                        />
-                      </div>
-                      <div>
-                        <Label>Expected CTC</Label>
-                        <Input
-                          data-testid="profile-ctc-input"
-                          value={formData.expected_ctc || ''}
-                          placeholder="e.g., 12 LPA"
-                          onChange={(e) => setFormData({ ...formData, expected_ctc: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Notice Period</Label>
-                        <Input
-                          data-testid="profile-notice-input"
-                          value={formData.notice_period || ''}
-                          placeholder="e.g., 30 days"
-                          onChange={(e) => setFormData({ ...formData, notice_period: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <Label>Preferred Location</Label>
-                        <Input
-                          data-testid="profile-location-input"
-                          value={formData.preferred_location || ''}
-                          placeholder="e.g., Bangalore"
-                          onChange={(e) => setFormData({ ...formData, preferred_location: e.target.value })}
-                        />
-                      </div>
-                      <div className="md:col-span-2">
-                        <Label>Naukri Profile URL</Label>
-                        <Input
-                          data-testid="profile-naukri-input"
-                          value={formData.naukri_profile_url || ''}
-                          placeholder="https://www.naukri.com/mnjuser/profile"
-                          onChange={(e) => setFormData({ ...formData, naukri_profile_url: e.target.value })}
-                        />
-                      </div>
-                    </div>
-                    <Button onClick={handleUpdateProfile} data-testid="save-profile-button" className="w-full">
-                      Save Changes
-                    </Button>
-                  </DialogContent>
-                </Dialog>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => setEditMode(true)}
+                  data-testid="edit-profile-button" 
+                  className="gap-2"
+                >
+                  <Edit className="h-4 w-4" />
+                  Edit Profile
+                </Button>
               </div>
             </CardHeader>
             <CardContent>
