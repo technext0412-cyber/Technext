@@ -94,6 +94,34 @@ class Token(BaseModel):
     user_type: str
     user_data: dict
 
+class Education(BaseModel):
+    university: str
+    college: str
+    department: str
+    cgpa: float
+    start_year: int
+    passout_year: int
+
+class WorkExperience(BaseModel):
+    company: str
+    designation: str
+    from_date: str
+    to_date: str
+    responsibilities: List[str] = []
+
+class TechnicalSkills(BaseModel):
+    operating_system: str = "WINDOWS FAMILY"
+    rdbms: str = ""
+    etl_tools: str = ""
+    reporting_tools: str = ""
+    query_language: str = ""
+
+class Project(BaseModel):
+    title: str
+    role: str
+    environment: str
+    responsibilities: List[str]
+
 class ProfileData(BaseModel):
     model_config = ConfigDict(extra="ignore")
     full_name: str
@@ -107,6 +135,10 @@ class ProfileData(BaseModel):
     notice_period: str
     preferred_location: str
     naukri_profile_url: str
+    education: List[Education] = []
+    work_experience: List[WorkExperience] = []
+    technical_skills: Optional[TechnicalSkills] = None
+    projects: List[Project] = []
 
 class ProfileUpdate(BaseModel):
     full_name: Optional[str] = None
@@ -120,6 +152,10 @@ class ProfileUpdate(BaseModel):
     preferred_location: Optional[str] = None
     naukri_profile_url: Optional[str] = None
     candidate_status: Optional[str] = None
+    education: Optional[List[Education]] = None
+    work_experience: Optional[List[WorkExperience]] = None
+    technical_skills: Optional[TechnicalSkills] = None
+    projects: Optional[List[Project]] = None
 
 class NaukriUpdateResponse(BaseModel):
     message: str
