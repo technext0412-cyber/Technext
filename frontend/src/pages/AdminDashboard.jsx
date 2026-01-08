@@ -205,7 +205,7 @@ export const AdminDashboard = () => {
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Last Updated</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Naukri Status</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Candidate Status</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Resume</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
