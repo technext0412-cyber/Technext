@@ -244,20 +244,61 @@ export const AdminDashboard = () => {
                           </Select>
                         </td>
                         <td className="py-3 px-4">
-                          {candidate.has_resume ? (
+                          <div className="flex gap-2">
                             <Button
                               size="sm"
-                              variant="ghost"
-                              onClick={() => handleDownloadResume(candidate.resume_id, candidate.full_name)}
-                              data-testid={`download-resume-${candidate.user_id}`}
-                              className="gap-2"
+                              variant="outline"
+                              onClick={() => handleGenerateResume(candidate.user_id, candidate.full_name)}
+                              data-testid={`generate-resume-${candidate.user_id}`}
+                              className="gap-1"
                             >
-                              <Download className="h-4 w-4" />
-                              Download
+                              <FileOutput className="h-4 w-4" />
+                              Generate
                             </Button>
-                          ) : (
-                            <span className="text-xs text-muted-foreground">Not available</span>
-                          )}
+                            {candidate.has_resume && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => handleDownloadResume(candidate.resume_id, candidate.full_name)}
+                                data-testid={`download-resume-${candidate.user_id}`}
+                                className="gap-1"
+                              >
+                                <Download className="h-4 w-4" />
+                                Download
+                              </Button>
+                            )}
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  data-testid={`delete-candidate-${candidate.user_id}`}
+                                  className="gap-1"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                  Delete
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Delete Candidate</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Are you sure you want to delete <strong>{candidate.full_name}</strong>? 
+                                    This action cannot be undone. All data including profile, resumes, and history will be permanently deleted.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => handleDeleteCandidate(candidate.user_id, candidate.full_name)}
+                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                  >
+                                    Delete
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </div>
                         </td>
                       </tr>
                     ))
