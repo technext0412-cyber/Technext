@@ -930,6 +930,15 @@ async def admin_generate_resume(user_id: str, current_user: dict = Depends(get_c
 async def root():
     return {"message": "TechNext Candidate Automation Portal API"}
 
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for Kubernetes liveness/readiness probes"""
+    return {"status": "healthy", "service": "TechNext Portal"}
+
+@app.get("/")
+async def app_root():
+    return {"message": "TechNext Candidate Automation Portal", "status": "running"}
+
 @api_router.get("/skills")
 async def get_skills():
     return {"skills": SKILLS_LIST}
