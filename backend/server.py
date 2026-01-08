@@ -411,6 +411,239 @@ def add_paragraph_with_format(doc, text, bold=False, font_size=11, space_after=6
     return para
 
 def generate_resume_docx(profile_data: dict) -> bytes:
+    """Generate resume using actual candidate data"""
+    doc = Document()
+    
+    sections = doc.sections
+    for section in sections:
+        section.top_margin = Inches(0.5)
+        section.bottom_margin = Inches(0.5)
+        section.left_margin = Inches(0.75)
+        section.right_margin = Inches(0.75)
+    
+    # HEADER: Name
+    name_para = doc.add_paragraph()
+    name_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    name_run = name_para.add_run(profile_data['full_name'].upper())
+    name_run.bold = True
+    name_run.font.size = Pt(16)
+    name_run.font.name = 'Arial'
+    name_para.paragraph_format.space_after = Pt(2)
+    
+    # HEADER: Title
+    title_para = doc.add_paragraph()
+    title_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title_run = title_para.add_run(f"{profile_data['primary_skill']} Developer")
+    title_run.font.size = Pt(12)
+    title_run.font.name = 'Arial'
+    title_para.paragraph_format.space_after = Pt(6)
+    
+    # HEADER: Contact Info
+    contact_para = doc.add_paragraph()
+    contact_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    contact_text = f" : {profile_data['email']}                                                                                           :  {profile_data['phone_number']}"
+    contact_run = contact_para.add_run(contact_text)
+    contact_run.font.size = Pt(10)
+    contact_run.font.name = 'Arial'
+    contact_para.paragraph_format.space_after = Pt(12)
+    
+    # SECTION 1: CAREER OBJECTIVE
+    obj_heading = doc.add_paragraph()
+    obj_heading_run = obj_heading.add_run('CAREER OBJECTIVE:')
+    obj_heading_run.bold = True
+    obj_heading_run.font.size = Pt(11)
+    obj_heading_run.font.name = 'Arial'
+    obj_heading.paragraph_format.space_after = Pt(6)
+    
+    obj_para = doc.add_paragraph()
+    obj_text = f"To pursue my career in an organization, which caters to my core competencies in {profile_data['primary_skill']} and related technologies, where I can instigate my skills, knowledge & experience to achieve organizational goals through continuous learning & self-development, while being innovative and enduring and to Lead a team and attain the goals and visions set by organization."
+    obj_run = obj_para.add_run(obj_text)
+    obj_run.font.size = Pt(10)
+    obj_run.font.name = 'Arial'
+    obj_para.paragraph_format.space_after = Pt(12)
+    obj_para.paragraph_format.line_spacing = 1.15
+    
+    # SECTION 2: CAREER HIGHLIGHTS
+    ch_heading = doc.add_paragraph()
+    ch_heading_run = ch_heading.add_run('CAREER HIGHLIGHTS:')
+    ch_heading_run.bold = True
+    ch_heading_run.font.size = Pt(11)
+    ch_heading_run.font.name = 'Arial'
+    ch_heading.paragraph_format.space_after = Pt(6)
+    
+    highlights = get_career_highlights_by_skill(profile_data['primary_skill'], profile_data['total_experience'])
+    for highlight in highlights:
+        para = doc.add_paragraph(highlight, style='List Bullet')
+        para.paragraph_format.left_indent = Inches(0.25)
+        para.paragraph_format.space_after = Pt(2)
+        for run in para.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # SECTION 3: ACADEMIC PROFILE
+    ac_heading = doc.add_paragraph()
+    ac_heading_run = ac_heading.add_run('ACADEMIC PROFILE:')
+    ac_heading_run.bold = True
+    ac_heading_run.font.size = Pt(11)
+    ac_heading_run.font.name = 'Arial'
+    ac_heading.paragraph_format.space_after = Pt(6)
+    
+    # Use actual education data
+    education_list = profile_data.get('education', [])
+    if education_list:
+        for edu in education_list:
+            edu_text = f"{edu.get('department', 'Computer Science Engineering')} from {edu.get('college', 'Engineering College')}, Affiliated to {edu.get('university', 'University')} ({edu.get('start_year', '')}-{edu.get('passout_year', '')}) with CGPA of {edu.get('cgpa', '0')}."
+            ac_para = doc.add_paragraph(edu_text, style='List Bullet')
+            ac_para.paragraph_format.left_indent = Inches(0.25)
+            for run in ac_para.runs:
+                run.font.name = 'Arial'
+                run.font.size = Pt(10)
+    else:
+        ac_para = doc.add_paragraph('B.Tech in Computer Science Engineering from Reputed Engineering College with good CGPA.', style='List Bullet')
+        ac_para.paragraph_format.left_indent = Inches(0.25)
+        for run in ac_para.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # SECTION 4: TECHNICAL SKILLS
+    ts_heading = doc.add_paragraph()
+    ts_heading_run = ts_heading.add_run('TECHNICAL SKILLS:')
+    ts_heading_run.bold = True
+    ts_heading_run.font.size = Pt(11)
+    ts_heading_run.font.name = 'Arial'
+    ts_heading.paragraph_format.space_after = Pt(6)
+    
+    # Use actual technical skills data
+    tech_skills = profile_data.get('technical_skills', {})
+    skills_data = [
+        ('OPERATING SYSTEM', tech_skills.get('operating_system', 'WINDOWS FAMILY')),
+        ('RDBMS', tech_skills.get('rdbms', ', '.join(profile_data.get('secondary_skills', [])[:4]))),
+        ('ETL TOOLS', tech_skills.get('etl_tools', 'Query Editor, Data Modeling, ETL Pipelines')),
+        ('REPORTING TOOLS', tech_skills.get('reporting_tools', f"{profile_data['primary_skill']} Desktop, Service")),
+        ('QUERY LANGUAGE', tech_skills.get('query_language', 'SQL, DAX, Python'))
+    ]
+    
+    for skill_cat, skill_val in skills_data:
+        if skill_val:
+            skill_para = doc.add_paragraph()
+            skill_para.paragraph_format.left_indent = Inches(0.5)
+            skill_para.paragraph_format.space_after = Pt(3)
+            
+            cat_run = skill_para.add_run(f"{skill_cat}".ljust(40))
+            cat_run.font.name = 'Arial'
+            cat_run.font.size = Pt(10)
+            
+            sep_run = skill_para.add_run(':    ')
+            sep_run.font.name = 'Arial'
+            sep_run.font.size = Pt(10)
+            
+            val_run = skill_para.add_run(skill_val)
+            val_run.font.name = 'Arial'
+            val_run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # SECTION 5: PROFESSIONAL EXPERIENCE
+    pe_heading = doc.add_paragraph()
+    pe_heading_run = pe_heading.add_run('PROFESSIONAL EXPERIENCE:')
+    pe_heading_run.bold = True
+    pe_heading_run.font.size = Pt(11)
+    pe_heading_run.font.name = 'Arial'
+    pe_heading.paragraph_format.space_after = Pt(6)
+    
+    # Use actual work experience data
+    work_exp_list = profile_data.get('work_experience', [])
+    if work_exp_list:
+        for work in work_exp_list:
+            exp_text = f"Working as {work.get('designation', 'Software Developer')} in {work.get('company', 'IT Company')}, from {work.get('from_date', 'Date')} to {work.get('to_date', 'Present')}"
+            exp_para = doc.add_paragraph(exp_text, style='List Bullet')
+            exp_para.paragraph_format.left_indent = Inches(0.25)
+            for run in exp_para.runs:
+                run.font.name = 'Arial'
+                run.font.size = Pt(10)
+    else:
+        exp_para1 = doc.add_paragraph(f'Working as Software Developer in Leading IT Company, {profile_data["preferred_location"]} from Present to till date', style='List Bullet')
+        exp_para1.paragraph_format.left_indent = Inches(0.25)
+        for run in exp_para1.runs:
+            run.font.name = 'Arial'
+            run.font.size = Pt(10)
+    
+    doc.add_paragraph()
+    
+    # PROJECTS: Use actual project data
+    projects_list = profile_data.get('projects', [])
+    if projects_list:
+        for idx, project in enumerate(projects_list, 1):
+            proj_heading = doc.add_paragraph()
+            proj_heading_run = proj_heading.add_run(f'PROJECT {"#" if idx > 1 else ""}{idx}:')
+            proj_heading_run.bold = True
+            proj_heading_run.font.size = Pt(11)
+            proj_heading_run.font.name = 'Arial'
+            proj_heading.paragraph_format.space_after = Pt(4)
+            
+            proj_details = [
+                ('Project Title', project.get('title', 'Project Name')),
+                ('Role', project.get('role', f'{profile_data["primary_skill"]} Developer')),
+                ('Environment', project.get('environment', f'{profile_data["primary_skill"]}, SQL Server'))
+            ]
+            
+            for label, value in proj_details:
+                detail_para = doc.add_paragraph(style='List Bullet')
+                detail_para.paragraph_format.left_indent = Inches(0.25)
+                detail_para.paragraph_format.space_after = Pt(2)
+                
+                label_run = detail_para.add_run(f'{label}\t: ')
+                label_run.font.name = 'Arial'
+                label_run.font.size = Pt(10)
+                label_run.bold = True
+                
+                value_run = detail_para.add_run(value)
+                value_run.font.name = 'Arial'
+                value_run.font.size = Pt(10)
+            
+            resp_para = doc.add_paragraph()
+            resp_run = resp_para.add_run('Responsibilities:')
+            resp_run.bold = True
+            resp_run.font.size = Pt(10)
+            resp_run.font.name = 'Arial'
+            resp_para.paragraph_format.space_after = Pt(4)
+            
+            responsibilities = project.get('responsibilities', [])
+            for resp in responsibilities:
+                resp_bullet = doc.add_paragraph(resp, style='List Bullet')
+                resp_bullet.paragraph_format.left_indent = Inches(0.25)
+                resp_bullet.paragraph_format.space_after = Pt(2)
+                for run in resp_bullet.runs:
+                    run.font.name = 'Arial'
+                    run.font.size = Pt(10)
+            
+            doc.add_paragraph()
+    else:
+        # Use template projects if no actual data
+        proj1_heading = doc.add_paragraph()
+        proj1_heading_run = proj1_heading.add_run('PROJECT 1:')
+        proj1_heading_run.bold = True
+        proj1_heading_run.font.size = Pt(11)
+        proj1_heading_run.font.name = 'Arial'
+        proj1_heading.paragraph_format.space_after = Pt(4)
+        
+        proj1_responsibilities = get_project_responsibilities_by_role(1, profile_data['primary_skill'])
+        for resp in proj1_responsibilities[:10]:
+            resp_bullet = doc.add_paragraph(resp, style='List Bullet')
+            resp_bullet.paragraph_format.left_indent = Inches(0.25)
+            resp_bullet.paragraph_format.space_after = Pt(2)
+            for run in resp_bullet.runs:
+                run.font.name = 'Arial'
+                run.font.size = Pt(10)
+    
+    buffer = io.BytesIO()
+    doc.save(buffer)
+    buffer.seek(0)
+    return buffer.getvalue()
     """Generate resume in EXACT format matching Indraja template"""
     doc = Document()
     
