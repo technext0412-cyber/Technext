@@ -16,7 +16,6 @@ export const CandidateDashboard = () => {
   const [editMode, setEditMode] = useState(false);
   const [resumeGenerating, setResumeGenerating] = useState(false);
   const [naukriUpdating, setNaukriUpdating] = useState(false);
-  const [formData, setFormData] = useState({});
 
   useEffect(() => {
     loadProfile();
