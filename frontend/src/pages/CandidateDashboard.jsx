@@ -43,9 +43,9 @@ export const CandidateDashboard = () => {
     }
   };
 
-  const handleUpdateProfile = async () => {
+  const handleUpdateProfile = async (updatedData) => {
     try {
-      await api.put('/profile', formData);
+      await api.put('/profile', updatedData);
       toast.success('Profile updated successfully!');
       setEditMode(false);
       loadProfile();
