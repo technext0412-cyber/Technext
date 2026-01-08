@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-01-07T16:40:09.876809",
+  "timestamp": "2026-01-08T07:16:45.175089",
   "total_tests": 20,
   "passed_tests": 18,
   "success_rate": "90.0%",
@@ -62,12 +62,12 @@
     {
       "test": "Resume ID Received",
       "status": "PASSED",
-      "details": "Resume ID: e9ac03a2-4f37-45e1-a1fd-2effa4089539"
+      "details": "Resume ID: 6b43c7e5-0254-4553-b6a3-bca27dadfa84"
     },
     {
       "test": "Resume Download",
       "status": "PASSED",
-      "details": "PDF downloaded, size: 4210 bytes"
+      "details": "DOCX downloaded, size: 38569 bytes"
     },
     {
       "test": "Admin Dashboard Stats",
