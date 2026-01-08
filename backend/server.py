@@ -697,7 +697,17 @@ async def signup(user: UserSignup):
         "naukri_last_updated": None,
         "has_resume": False,
         "resume_id": None,
-        "candidate_status": "Active"
+        "candidate_status": "Active",
+        "education": [],
+        "work_experience": [],
+        "technical_skills": {
+            "operating_system": "WINDOWS FAMILY",
+            "rdbms": "",
+            "etl_tools": "",
+            "reporting_tools": "",
+            "query_language": ""
+        },
+        "projects": []
     }
     await db.profiles.insert_one(profile_doc)
     
