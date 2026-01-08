@@ -42,8 +42,8 @@ SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'technext-secret-key-2024')
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 1440
 
-ADMIN_EMAIL = "support@technnext.com"
-ADMIN_PASSWORD = "Test@0412"
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'support@technnext.com')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Test@0412')
 
 # Email Configuration
 RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
