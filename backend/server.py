@@ -876,6 +876,56 @@ def generate_resume_docx(profile_data: dict) -> bytes:
     proj2_responsibilities = get_project_responsibilities_by_role(2, profile_data['primary_skill'])
     for resp in proj2_responsibilities:
         resp_bullet = doc.add_paragraph(resp, style='List Bullet')
+
+@api_router.delete("/admin/candidate/{user_id}")
+async def delete_candidate(user_id: str, current_user: dict = Depends(get_current_user)):
+    """Admin endpoint to delete a candidate"""
+    if current_user["type"] != "admin":
+        raise HTTPException(status_code=403, detail="Access denied")
+    
+    # Delete from profiles
+    profile_result = await db.profiles.delete_one({"user_id": user_id})
+    # Delete from users
+    user_result = await db.users.delete_one({"user_id": user_id})
+    # Delete resumes
+    await db.resumes.delete_many({"user_id": user_id})
+    
+    if profile_result.deleted_count == 0 and user_result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Candidate not found")
+    
+    return {"message": "Candidate deleted successfully", "user_id": user_id}
+
+@api_router.post("/admin/candidate/{user_id}/generate-resume")
+async def admin_generate_resume(user_id: str, current_user: dict = Depends(get_current_user)):
+    """Admin endpoint to generate resume for a candidate"""
+    if current_user["type"] != "admin":
+        raise HTTPException(status_code=403, detail="Access denied")
+    
+    profile = await db.profiles.find_one({"user_id": user_id}, {"_id": 0})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Candidate not found")
+    
+    if not profile.get("primary_skill"):
+        raise HTTPException(status_code=400, detail="Candidate profile incomplete - primary skill required")
+    
+    resume_id = str(uuid.uuid4())
+    docx_data = generate_resume_docx(profile)
+    
+    resume_doc = {
+        "resume_id": resume_id,
+        "user_id": user_id,
+        "docx_data": docx_data,
+        "generated_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.resumes.insert_one(resume_doc)
+    
+    await db.profiles.update_one(
+        {"user_id": user_id},
+        {"$set": {"has_resume": True, "resume_id": resume_id}}
+    )
+    
+    return {"message": "Resume generated successfully", "resume_id": resume_id}
+
         resp_bullet.paragraph_format.left_indent = Inches(0.25)
         resp_bullet.paragraph_format.space_after = Pt(2)
         for run in resp_bullet.runs:
