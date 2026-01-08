@@ -926,17 +926,6 @@ async def admin_generate_resume(user_id: str, current_user: dict = Depends(get_c
     
     return {"message": "Resume generated successfully", "resume_id": resume_id}
 
-        resp_bullet.paragraph_format.left_indent = Inches(0.25)
-        resp_bullet.paragraph_format.space_after = Pt(2)
-        for run in resp_bullet.runs:
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
-    
-    buffer = io.BytesIO()
-    doc.save(buffer)
-    buffer.seek(0)
-    return buffer.getvalue()
-
 @api_router.get("/")
 async def root():
     return {"message": "TechNext Candidate Automation Portal API"}
