@@ -10,9 +10,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../components/ui/select';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '../components/ui/alert-dialog';
 import api from '../utils/api';
 import { toast } from 'sonner';
-import { Users, UserCheck, AlertCircle, FileText, Download, CheckCircle, Clock } from 'lucide-react';
+import { Users, UserCheck, AlertCircle, FileText, Download, CheckCircle, Clock, Trash2, FileOutput } from 'lucide-react';
 
 export const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
